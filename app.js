@@ -1,4 +1,3 @@
-alert("WebApp API доступен: " + (window.Telegram && window.Telegram.WebApp ? "ДА" : "НЕТ"));
 let tg = window.Telegram.WebApp;
 tg.expand();
 tg.MainButton.textColor = "#FFFFFF";
@@ -21,4 +20,5 @@ bind("btn4", "dfete", "Узнать именины по дате");
 
 tg.MainButton.onClick(function () {
   tg.sendData(item);
+  tg.close();
 });
