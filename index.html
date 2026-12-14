@@ -5,26 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="style.css">
 <title>Именины</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
 <div class="container">
   <h2>Что узнать?</h2>
   <div class="inner">
     <div class="item">
-      <button class="btn" id="btn1">Значение имени</button>
+      <button class="btn" id="btn1" data-value="mean" data-text="Узнать значение имени">Значение имени</button>
     </div>
     <div class="item">
-      <button class="btn" id="btn2">Именины по имени</button>
+      <button class="btn" id="btn2" data-value="fete" data-text="Узнать именины по имени">Именины по имени</button>
     </div>
     <div class="item">
-      <button class="btn" id="btn3">Именины сегодня</button>
+      <button class="btn" id="btn3" data-value="tfete" data-text="Показать именины сегодня">Именины сегодня</button>
     </div>
     <div class="item">
-      <button class="btn" id="btn4">Именины по дате</button>
+      <button class="btn" id="btn4" data-value="dfete" data-text="Узнать именины по дате">Именины по дате</button>
     </div>
   </div>
+  <div class="selection-summary" id="summary">
+    <p>Нажми на кнопку — бот попросит имя или дату.</p>
+  </div>
+  <button id="sendButton" class="send-button" type="button" disabled>Передать выбор боту →</button>
 </div>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
