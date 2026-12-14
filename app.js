@@ -1,37 +1,42 @@
-let tg = window.Telegram.WebApp;
-tg.expand();
-tg.MainButton.textColor = "#FFFFFF";
-tg.MainButton.color = "#2cab37";
+const tg = window.Telegram?.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
 
 let item = "";
+let selectedBtn = null;
 
-function bind(id, value, text) {
-  document.getElementById(id).addEventListener("click", function () {
-    item = value;
-    tg.MainButton.setText(text);
-    tg.MainButton.show();
-  });
+const sendButton = document.getElementById("sendButton");
+const summary = document.getElementById("summary");
+
+function updateSummary() {
+  summary.replaceChildren();
+  const p = document.createElement("p");
+  if (item) {
+    p.textContent = "Выбрано: " + item;
+  } else {
+    p.textContent = "Нажми на кнопку — бот попросит имя или дату.";
+  }
+  summary.appendChild(p);
+  sendButton.disabled = !item;
 }
 
-bind("btn1", "mean",  "Узнать значение имени");
-bind("btn2", "fete",  "Узнать именины по имени");
-bind("btn3", "tfete", "Показать именины сегодня");
-bind("btn4", "dfete", "Узнать именины по дате");
-
-tg.MainButton.onClick(function () {
-  tg.sendData(item);
-
-  const chatId = tg.initDataUnsafe?.user?.id;
-  if (chatId) {
-    fetch(`https://api.telegram.org/bot8948794296:AAEePiecKf6nZMZKqL5tkuuQU_k3Pr98aNI/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: `WEBAPP:${item}`
-      })
-    });
-  }
-
-  tg.close();
+document.querySelectorAll(".btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    document.querySelectorAll(".btn").forEach(b => b.classList.remove("selected"));
+    btn.classList.add("selected");
+    item = btn.getAttribute("data-value");
+    updateSummary();
+  });
 });
+
+sendButton.addEventListener("click", function () {
+  if (!item) return;
+  if (tg) {
+    tg.sendData(item);
+    tg.close();
+  } else {
+    alert("Открой страницу через Telegram.");
+    console.log("payload:", item);
+  }
+});
+
+updateSummary();
