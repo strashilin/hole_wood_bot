@@ -1,3 +1,4 @@
+alert("WebApp API доступен: " + (window.Telegram && window.Telegram.WebApp ? "ДА" : "НЕТ"));
 let tg = window.Telegram.WebApp;
 tg.expand();
 tg.MainButton.textColor = "#FFFFFF";
